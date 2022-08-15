@@ -1,57 +1,103 @@
-# AI Assistant: GPT ChatBot
+# 🤖 AI Assistant: GPT ChatBot — WordPress Plugin
 
-The AI Assistant WordPress plugin integrates an AI-driven chat feature on your WordPress site, offering visitors an engaging and interactive experience. By artificial intelligence technology provided by OpenAI, AI Assistant can proficiently answer visitors' inquiries and offer instant support and assistance.
+A WordPress plugin that integrates an **AI-driven chat feature** powered by OpenAI's GPT models directly into your WordPress site. Features a customizable chat widget, admin settings panel, rate limiting, and XSS protection.
 
-## Benefits
+---
 
-- Enhanced user engagement with instant, AI-powered responses.
-- 24/7 availability to provide constant assistance.
-- Improved user experience by offering quick and accurate information.
-- Increased conversion rates by addressing visitors' concerns in real-time.
+## ✨ Features
 
-## Features
+- **GPT Integration** — Powered by OpenAI's API (supports GPT-4, GPT-3.5, and newer models)
+- **Customizable System Prompt** — Define the AI's personality and behavior from the admin panel
+- **Customizable Appearance** — Configure header background color, icon color, and welcome message
+- **Rate Limiting** — IP-based rate limiting (30 requests/minute) to prevent API abuse
+- **XSS Protection** — Sanitized inputs with DOMPurify and WordPress `wp_kses_post`
+- **AJAX Communication** — Seamless real-time chat without page reloads
+- **Nonce Security** — WordPress nonce verification for all AJAX requests
+- **Responsive Design** — Bootstrap 5 based chat widget that works on all devices
+- **Admin Panel** — Full settings page for API key, model selection, and styling
 
-- AI Chat Integration: Engage with visitors in real-time.
-- API Key Management: Easily configure your OpenAI API key.
-- Model Selection: Select from a range of OpenAI models to tailor the chat experience to your preferences
+## 🛠️ Tech Stack
 
-## Installation
+| Layer       | Technology                           |
+|-------------|--------------------------------------|
+| Platform    | WordPress (PHP 8.2+)                 |
+| AI          | OpenAI PHP Client (GPT API)          |
+| Frontend    | Bootstrap 5.3, Font Awesome 6.5      |
+| Security    | DOMPurify, WordPress Nonces          |
+| HTTP Client | Guzzle, Symfony HTTP Client          |
+| Package Mgr | Composer                             |
 
-1. Download the AI Assistant plugin from the [WordPress repository](https://wordpress.org/plugins/ai-assistant-gpt-chatbot/) or upload the plugin files to the `/wp-content/plugins/` directory of your site.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Navigate to the plugin's settings page (accessible from the admin menu) to enter your OpenAI API key.
+## 📁 Project Structure
 
-## Configuration
+```
+wp-gpt-chatbot-2022/
+├── ai-assistant.php                # Main plugin file — hooks, AJAX, settings
+├── index.php                       # Security index
+├── uninstall.php                   # Clean uninstall handler
+├── composer.json                   # PHP dependencies (OpenAI client, Guzzle)
+├── admin/
+│   └── ai-assistant-admin-page.php # Admin settings page template
+├── public/
+│   ├── chat.php                    # Chat widget markup
+│   ├── css/
+│   │   ├── style.css               # Custom chat widget styles
+│   │   ├── bootstrap.min.css       # Bootstrap 5.3
+│   │   └── all.min.css             # Font Awesome 6.5
+│   ├── js/
+│   │   ├── script.js               # Chat logic & AJAX handler
+│   │   ├── bootstrap.min.js        # Bootstrap JS
+│   │   └── purify.min.js           # DOMPurify for XSS protection
+│   ├── images/
+│   │   ├── bot.png                 # Bot avatar
+│   │   └── user.png                # User avatar
+│   └── webfonts/                   # Font Awesome web fonts
+└── .gitignore
+```
 
-To effectively use the AI Assistant plugin, you need to generate a new API key on OpenAI. Here are the steps to obtain your key:
+## 🚀 Installation
 
-1. Visit [https://openai.com/](https://openai.com/) and sign in or register for a new account.
-2. Navigate to the API section of your OpenAI account and create a new API key.
-3. Copy the generated API key and paste it into the settings page of the AI Assistant plugin on your WordPress site.
+### Prerequisites
 
-## Usage
+- WordPress 6.4+
+- PHP 8.2+
+- [Composer](https://getcomposer.org/)
+- OpenAI API key
 
-Upon setup, the AI chat feature will be available for visitor interaction.
+### Setup
 
-## Screenshots
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/wp-gpt-chatbot-2022.git
 
-![AI Assistant](https://i.imgur.com/H6QkNlV.png)
+# Install PHP dependencies
+cd wp-gpt-chatbot-2022
+composer install
+```
 
-## License
+1. Upload the plugin folder to `/wp-content/plugins/`
+2. Activate the plugin in **WordPress Admin → Plugins**
+3. Go to **AI Assistant** in the admin menu
+4. Enter your OpenAI API key and configure settings
 
-This plugin is licensed under the GPL v3.0 or later.
+## ⚙️ Admin Settings
 
-License URI: [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html)
+| Setting            | Description                              | Default                         |
+|--------------------|------------------------------------------|---------------------------------|
+| API Key            | Your OpenAI API key                      | —                               |
+| Model              | GPT model to use                         | `gpt-5`                        |
+| System Prompt      | AI personality instruction               | "You are a helpful assistant."  |
+| Welcome Message    | First message shown to users             | "How can I assist you today?"   |
+| Header Background  | Chat header color                        | `#000000`                       |
+| Icon Background    | Chat icon button color                   | `#000000`                       |
 
-## Contributors
+## 🔒 Security
 
-Special thanks to the following:
+- **Rate Limiting** — Max 30 requests per IP per minute using WordPress transients
+- **Nonce Verification** — All AJAX requests verified with `wp_ajax` nonces
+- **Input Sanitization** — User messages sanitized with `sanitize_text_field()`
+- **Output Sanitization** — API responses cleaned with `wp_kses_post()` and DOMPurify
+- **Message Length Limit** — Maximum 10,000 characters per message
 
-- Contributors for their valuable contributions to the AI Assistant plugin.
-- [OpenAI](https://openai.com) For providing the powerful AI technology and the OpenAI API.
-- [openai-php](https://github.com/openai-php) A PHP package used for integrating OpenAI functionality into the plugin.
-- [Flaticon](https://www.flaticon.com) Bot icons created by Freepik, User icons created by kmg design.
+---
 
-## Support
-
-For support, please contact federicopepedev@gmail.com.
+> **Note:** This plugin was developed as a freelance project in 2022 to integrate GPT-powered AI chat capabilities into WordPress websites with enterprise-grade security.
