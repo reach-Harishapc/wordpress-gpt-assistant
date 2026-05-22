@@ -99,5 +99,3 @@ composer install
 - **Message Length Limit** — Maximum 10,000 characters per message
 
 ---
-
-> **Note:** This plugin was developed as a freelance project in 2022 to integrate GPT-powered AI chat capabilities into WordPress websites with enterprise-grade security.
